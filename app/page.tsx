@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Marquee from "react-fast-marquee";
 import TinyHeader from "@/components/TinyHeader";
-import HeroCarousel from "@/components/HeroCarousel";
+import HeroCarouselWrapper from "@/components/HeroCarouselWrapper";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 
@@ -24,7 +24,7 @@ export default function Home() {
           <Link className="font-cormorant font-bold" href="/">OTHER SPIRITS</Link>
         </div>
       </div>
-      <HeroCarousel />
+      <HeroCarouselWrapper />
       <div className="border-y border-black/10">
         <div className="py-3">
           <Marquee>
