@@ -11,6 +11,8 @@ import 'swiper/css/a11y';
 import banner1 from "@/assets/carousel/banner1.png";
 import banner2 from "@/assets/carousel/banner2.png";
 import banner3 from "@/assets/carousel/banner3.jpeg";
+import banner4 from "@/assets/carousel/banner4.png";
+import banner5 from "@/assets/carousel/banner5.png";
 import Image from 'next/image';
 
 export default function HeroCarousel() {
@@ -39,6 +41,12 @@ export default function HeroCarousel() {
       </SwiperSlide>
       <SwiperSlide>
         <Image src={banner3} className='w-full' alt='banner3' />
+      </SwiperSlide>
+      <SwiperSlide>
+        <Image src={banner4} className='w-full' alt='banner4' />
+      </SwiperSlide>
+      <SwiperSlide>
+        <Image src={banner5} className='w-full' alt='banner5' />
       </SwiperSlide>
     </Swiper>
   );

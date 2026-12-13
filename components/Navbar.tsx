@@ -8,10 +8,10 @@ export default function Navbar() {
       <div className="flex gap-6 items-center">
         <Image src={logo} alt="logo" className="h-24 w-32"/>
         <div className="font-cormorant flex gap-4 font-bold">
-          <p>LOCATE US</p>
-          <p>WHOLESALE</p>
-          <p>ABOUT</p>
-          <p>CONTACT</p>
+          <p className="cursor-pointer">LOCATE US</p>
+          <p className="cursor-ppointer">WHOLESALE</p>
+          <p className="cursor-pointer">ABOUT</p>
+          <p className="cursor-pointer">CONTACT</p>
         </div>
       </div>
       <div className="flex gap-8 items-center font-bold">
