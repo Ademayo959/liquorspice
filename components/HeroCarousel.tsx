@@ -32,19 +32,29 @@ export default function HeroCarousel() {
           className="rounded-2xl overflow-hidden [--swiper-navigation-color:black] [--swiper-navigation-size:20px]"
         >
           <SwiperSlide>
-            <Image src={banner1} className="w-full h-[60vh]" alt="banner1" />
+            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
+              <Image src={banner1} fill className="object-cover object-[7%_center]" alt="banner1" />
+            </div>
           </SwiperSlide>
           <SwiperSlide>
-            <Image src={banner2} className="w-full h-[60vh]" alt="banner2" />
+            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
+              <Image src={banner2} fill className="object-cover object-[7%_center]" alt="banner2" />
+            </div>
           </SwiperSlide>
           <SwiperSlide>
-            <Image src={banner3} className="w-full h-[60vh]" alt="banner3" />
+            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
+              <Image src={banner3} fill className="object-cover object-[70%_right]" alt="banner3" />
+            </div>
           </SwiperSlide>
           <SwiperSlide>
-            <Image src={banner4} className="w-full h-[60vh]" alt="banner4" />
+            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
+              <Image src={banner4} fill className="object-cover object-[90%_right]" alt="banner4" />
+            </div>
           </SwiperSlide>
           <SwiperSlide>
-            <Image src={banner5} className="w-full h-[60vh]" alt="banner5" />
+            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
+              <Image src={banner5} fill className="object-cover" alt="banner5" />
+            </div>
           </SwiperSlide>
         </Swiper>
       </div>
