@@ -5,6 +5,7 @@ import { Navigation, Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import 'swiper/css/scrollbar';
 import 'swiper/css/a11y';
 
 import banner1 from "@/assets/carousel/banner1.png";
@@ -20,41 +21,35 @@ export default function HeroCarousel() {
       <div className="max-w-7xl mx-auto">
         <Swiper
           modules={[Navigation, Pagination, A11y, Autoplay]}
+          spaceBetween={50}
           slidesPerView={1}
           navigation
           pagination={{ clickable: true }}
+          scrollbar={{ draggable: true }}
           autoplay={{
-            delay: 4000,
+            delay: 2200,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
           loop={true}
           className="rounded-2xl overflow-hidden [--swiper-navigation-color:black] [--swiper-navigation-size:20px]"
+          onSlideChange={() => console.log('slide change')}
+          onSwiper={(swiper) => console.log(swiper)}
         >
           <SwiperSlide>
-            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
-              <Image src={banner1} fill className="object-cover object-[7%_center]" alt="banner1" />
-            </div>
+            <Image src={banner1} className='w-full max-sm:h-[380px] max-sm:object-cover max-sm:object-[7%_center]' alt='banner1' />
           </SwiperSlide>
           <SwiperSlide>
-            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
-              <Image src={banner2} fill className="object-cover object-[7%_center]" alt="banner2" />
-            </div>
+            <Image src={banner2} className='w-full max-sm:h-[380px] max-sm:object-cover max-sm:object-[7%_center]' alt='banner2' />
           </SwiperSlide>
           <SwiperSlide>
-            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
-              <Image src={banner3} fill className="object-cover object-[70%_right]" alt="banner3" />
-            </div>
+            <Image src={banner3} className='w-full max-sm:h-[380px] max-sm:object-cover max-sm:object-[70%_center]' alt='banner3' />
           </SwiperSlide>
           <SwiperSlide>
-            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
-              <Image src={banner4} fill className="object-cover object-[90%_right]" alt="banner4" />
-            </div>
+            <Image src={banner4} className='w-full max-sm:h-[380px] max-sm:object-cover max-sm:object-[90%_center]' alt='banner4' />
           </SwiperSlide>
           <SwiperSlide>
-            <div className="relative w-full aspect-[4/5] sm:aspect-[16/9]">
-              <Image src={banner5} fill className="object-cover" alt="banner5" />
-            </div>
+            <Image src={banner5} className='w-full max-sm:h-[380px] max-sm:object-cover' alt='banner5' />
           </SwiperSlide>
         </Swiper>
       </div>

@@ -15,7 +15,7 @@ export default function CTA() {
           Shop 11, E-mart Mall, Orchid Road, Lekki.
         </p>
 
-        <div className="flex gap-3 mt-8 font-dmsans">
+        <div className="flex gap-3 mt-8 font-dmsans max-sm:grid">
           <div className="bg-white text-black rounded-full py-3 px-7 cursor-pointer hover:opacity-80 transition-opacity">
             <p className="font-bold text-[0.85rem] tracking-wide">Shop now</p>
           </div>

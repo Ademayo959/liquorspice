@@ -1,14 +1,15 @@
 import Image from "next/image"
 import logo from "@/assets/logo.png"
+import Link from "next/link"
 
 export default function Navbar() {
   return (
     <div className="font-dmsans py-4 px-4">
       <div className="max-w-7xl mx-auto bg-white border border-gray-200 shadow-sm rounded-2xl px-4 lg:px-6 py-3">
         <div className="flex items-center justify-between">
-          <div className="flex gap-8 items-center">
+          <Link href="/" className="flex gap-8 items-center">
             <Image src={logo} alt="logo" className="h-12 w-16 lg:h-14 lg:w-20 object-contain" />
-          </div>
+          </Link>
           <div className="hidden lg:flex gap-5 text-[0.95rem] font-medium">
               <p className="cursor-pointer hover:underline underline-offset-4">Shop</p>
               <p className="cursor-pointer hover:underline underline-offset-4">Wine</p>
@@ -17,7 +18,7 @@ export default function Navbar() {
               <p className="cursor-pointer hover:underline underline-offset-4">Wholesale</p>
               <p className="cursor-pointer hover:underline underline-offset-4">About</p>
               <p className="cursor-pointer hover:underline underline-offset-4">Contact</p>
-              <p className="cursor-pointer hover:underline underline-offset-4">Locate us</p>
+              <Link href="/locateus" className="cursor-pointer hover:underline underline-offset-4">Locate us</Link>
             </div>
           <div className="flex gap-2 lg:gap-4 items-center">
             <div className="cursor-pointer p-2">
