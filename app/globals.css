@@ -4,8 +4,34 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-cormorant: var(--font-cormorant-garamond)
+  --font-cormorant: var(--font-cormorant-garamond);
+  --font-dmsans: var(--font-plus);
+  --font-serif: var(--font-instrument-serif)
 }
 
+/* Enlarge button container */
+.swiper-button-next,
+.swiper-button-prev {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 9999px !important;
+  background: white !important;
+}
+
+/* Shrink arrow icon separately */
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 14px !important;
+  color: black !important;
+  font-weight: bold !important;
+}
+.swiper-pagination-bullet {
+  background: #999;
+  opacity: 0.5;
+}
+.swiper-pagination-bullet-active {
+  background: #000;
+  opacity: 1;
+}
 
 
