@@ -16,8 +16,8 @@ export default function Navbar() {
               <p className="cursor-pointer hover:underline underline-offset-4">Spirits</p>
               <p className="cursor-pointer hover:underline underline-offset-4">Champagne</p>
               <p className="cursor-pointer hover:underline underline-offset-4">Wholesale</p>
-              <p className="cursor-pointer hover:underline underline-offset-4">About</p>
-              <p className="cursor-pointer hover:underline underline-offset-4">Contact</p>
+              <Link href="/about" className="cursor-pointer hover:underline underline-offset-4">About</Link>
+              <Link href="/contact" className="cursor-pointer hover:underline underline-offset-4">Contact</Link>
               <Link href="/locateus" className="cursor-pointer hover:underline underline-offset-4">Locate us</Link>
             </div>
           <div className="flex gap-2 lg:gap-4 items-center">

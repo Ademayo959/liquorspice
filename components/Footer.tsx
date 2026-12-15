@@ -10,7 +10,7 @@ export default function Footer() {
             <Image src={logo} className="h-24 w-29" alt="logo" />
             <div>
               <p className="w-[70%] text-gray-600 text-[0.85rem] font-medium">Shop 11, E-mart Mall, Orchid Road, before Royal Pine Estate gate, Lekki, Lagos.</p>
-              <div className="bg-black text-white py-3 my-5 px-8 w-fit rounded-full">
+              <div className="bg-black cursor-pointer text-white py-3 my-5 px-8 w-fit rounded-full">
                 <p className="font-bold text-[0.9rem]">Chat on Whatsapp</p>
               </div>
               <span className="flex gap-1 font-semibold items-center text-[0.9rem]">
@@ -27,20 +27,20 @@ export default function Footer() {
           <div>
             <p className="font-semibold text-[0.9rem] tracking-[0.2rem]">SHOP</p>
             <div className="grid gap-2 font-medium text-[0.8rem] text-black/80 mt-4">
-              <p>Wine</p>
-              <p>Champagne</p>
-              <p>Cognac</p>
-              <p>Whisky</p>
-              <p>Vodka & Rum</p>
-              <p>Wholesale</p>
+              <p className="cursor-pointer">Wine</p>
+              <p className="cursor-pointer">Champagne</p>
+              <p className="cursor-pointer">Cognac</p>
+              <p className="cursor-pointer">Whisky</p>
+              <p className="cursor-pointer">Vodka & Rum</p>
+              <p className="cursor-pointer">Wholesale</p>
             </div>
           </div>
           <div>
             <p className="font-semibold text-[0.9rem] tracking-[0.2rem]">VISIT US</p>
             <div className="mt-4 font-meduim grid gap-2">
-              <p className="text-[0.8rem]">Locate us</p>
+              <p className="text-[0.8rem] cursor-pointer">Locate us</p>
               <p className="mt-4 font-semibold text-[0.8rem] tracking-[0.1rem]">GET THE APP</p>
-              <div className="bg-black text-white h-12 flex items-center cursor-pointer px-6 w-fit rounded-full">
+              <div className="bg-black cursor-pointer text-white h-12 flex items-center cursor-pointer px-6 w-fit rounded-full">
                 <p className="font-semibold text-[0.9rem]">Install app</p>
               </div>
             </div>
@@ -52,7 +52,7 @@ export default function Footer() {
               <div>
                 <input type="text" className="border border-gray-200 rounded-full h-12 w-full px-3" placeholder="Your email address" />
               </div>
-              <div className="bg-black text-white h-12 flex items-center justify-center w-full rounded-full">
+              <div className="bg-black cursor-pointer text-white h-12 flex items-center justify-center w-full rounded-full">
                 <p className="font-bold text-[0.9rem]">Join the waitlist</p>
               </div>
             </div>
