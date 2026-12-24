@@ -45,3 +45,35 @@ export async function GET() {
     return Response.json({ error: "Something went wrong" }, { status: 500 });
   }
 }
+
+export async function PATCH(request: Request) {
+  const user = await getCurrentUser();
+  if (!user || user.role !== "admin") {
+    return Response.json({ error: "Forbidden" }, { status: 403 });
+  }
+
+  try {
+    const { id, name, subtitle, category, price, stock, visible } = await request.json();
+
+    const rows = await sql`
+      UPDATE products
+      SET name = ${name},
+          subtitle = ${subtitle},
+          category = ${category},
+          price = ${price},
+          stock = ${stock},
+          visible = ${visible}
+      WHERE id = ${id}
+      RETURNING id, name, subtitle, category, price, stock, image_url, visible
+    `;
+
+    if (!rows[0]) {
+      return Response.json({ error: "Product not found" }, { status: 404 });
+    }
+
+    return Response.json({ product: rows[0] });
+  } catch (error) {
+    console.error("Update product error:", error);
+    return Response.json({ error: "Something went wrong" }, { status: 500 });
+  }
+}
