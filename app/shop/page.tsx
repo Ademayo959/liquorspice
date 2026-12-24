@@ -1,17 +1,29 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Navbar from "@/components/Navbar"
 import Link from "next/link"
 import TinyHeader from "@/components/TinyHeader"
 import Footer from "@/components/Footer"
 import Image from "next/image"
 import wineImg from "@/assets/winePic.png"
+import toast from "react-hot-toast"
+
+type Product = {
+  id: string;
+  name: string;
+  subtitle: string;
+  category: string;
+  price: number;
+  stock: number;
+  visible: boolean;
+  image: string;
+};
 
 const categories = ["Wine", "Champagne", "Cognac", "Whisky", "Vodka", "Rum", "Brandy", "Tequila"]
 const wineTypes = ["Red", "White", "Rosé"]
 
-const products = [
+/**const products = [
   { id: 1, category: "RED WINE", name: "Ornellaia 2007", price: "N [PRICE]" },
   { id: 2, category: "WHITE WINE", name: "Chardonnay", price: "N [PRICE]" },
   { id: 3, category: "WHITE WINE", name: "Costero Sauvignon Blanc 2024", price: "N [PRICE]" },
@@ -20,9 +32,52 @@ const products = [
   { id: 6, category: "TEQUILA", name: "Don Julio Reposado", price: "N [PRICE]" },
   { id: 7, category: "WHISKEY", name: "Jameson Irish Whiskey", price: "N [PRICE]" },
   { id: 8, category: "COGNAC", name: "Hennessy Very Special", price: "N [PRICE]" },
-]
+] */
 
 export default function page() {
+
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoadingProducts, setIsLoadingProducts] = useState(true);
+  async function getProducts() {
+    try {
+      const response = await fetch("/api/products", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        toast.error("Failed to load products")
+        return
+      }
+
+      // Map DB column names to your Product type
+      setProducts(
+        data.products.map((p: any) => ({
+          id: p.id,
+          name: p.name,
+          subtitle: p.subtitle ?? "",
+          category: p.category,
+          price: Number(p.price),
+          stock: p.stock,
+          visible: p.visible,
+          image: p.image_url ?? "",
+        }))
+      );
+    } catch (err) {
+      console.error(err);
+      toast.error("Could not load products");
+    } finally {
+      setIsLoadingProducts(false);
+    }
+  }
+  useEffect(() => {
+    getProducts();
+  }, [])
+
+
+
   const [selectedCategories, setSelectedCategories] = useState<string[]>(["Wine"])
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
   const [minPrice, setMinPrice] = useState("")
