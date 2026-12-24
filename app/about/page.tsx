@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import Marquee from "react-fast-marquee"
 import Image from "next/image"
+import Link from "next/link"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import TinyHeader from "@/components/TinyHeader"
@@ -68,12 +69,12 @@ export default function page() {
               </p>
 
               <div className="flex justify-center gap-3 mt-8 max-sm:flex-col max-sm:items-center">
-                <div className="bg-black text-white rounded-full py-3 px-8 max-sm:w-full cursor-pointer hover:opacity-80 transition-opacity">
+                <Link href="/shop" className="bg-black text-white rounded-full py-3 px-8 max-sm:w-full cursor-pointer hover:opacity-80 transition-opacity">
                   <p className="font-bold font-dmsans text-[0.95rem] tracking-wide text-center">Shop the collection</p>
-                </div>
-                <div className="border border-gray-300 text-black rounded-full py-3 px-8 max-sm:w-full cursor-pointer hover:bg-gray-50 transition-colors">
+                </Link>
+                <Link href="/locateus" className="border border-gray-300 text-black rounded-full py-3 px-8 max-sm:w-full cursor-pointer hover:bg-gray-50 transition-colors">
                   <p className="font-bold font-dmsans text-[0.95rem] tracking-wide text-center">Visit the shop</p>
-                </div>
+                </Link>
               </div>
             </div>
           </div>
@@ -196,12 +197,12 @@ export default function page() {
               </h2>
               <p className="text-white/70 font-dmsans text-[1rem] max-w-sm mt-5">Shop 11, E-mart Mall, Orchid Road, before Royal Pine Estate gate.</p>
               <div className="flex gap-3 mt-8 max-sm:flex-col">
-                <div className="bg-white text-black rounded-full py-3 px-7 cursor-pointer hover:opacity-90 transition-opacity">
+                <Link href="/locateus" className="bg-white text-black rounded-full py-3 px-7 cursor-pointer hover:opacity-90 transition-opacity">
                   <p className="font-bold font-dmsans text-[0.85rem] tracking-wide text-center">Find the shop</p>
-                </div>
-                <div className="border border-white/40 text-white rounded-full py-3 px-7 cursor-pointer hover:bg-white/10 transition-colors">
+                </Link>
+                <Link href="/contact" className="border border-white/40 text-white rounded-full py-3 px-7 cursor-pointer hover:bg-white/10 transition-colors">
                   <p className="font-bold font-dmsans text-[0.85rem] tracking-wide text-center">Contact us</p>
-                </div>
+                </Link>
               </div>
             </div>
             <div className="relative h-full min-h-[380px] max-sm:min-h-[260px]">

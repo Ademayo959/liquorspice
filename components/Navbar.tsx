@@ -39,9 +39,9 @@ export default function Navbar() {
                 0
               </span>
             </div>
-            <div className="hidden lg:block bg-black text-white py-2.5 px-6 rounded-full cursor-pointer hover:opacity-80 transition-opacity">
+            <Link href="/shop" className="hidden lg:block bg-black text-white py-2.5 px-6 rounded-full cursor-pointer hover:opacity-80 transition-opacity">
               <p className="font-bold text-[0.9rem] tracking-wide">Shop now</p>
-            </div>
+            </Link>
             <div className="lg:hidden cursor-pointer p-2">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.0} stroke="currentColor" className="h-5 w-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
