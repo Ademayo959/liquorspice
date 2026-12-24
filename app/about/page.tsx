@@ -118,7 +118,7 @@ export default function page() {
                 We retail and wholesale premium wines, champagnes, spirits, vodka, cognacs and brandy, and lots more, from our shop in Lekki.
               </p>
               <p className="text-gray-500 font-dmsans text-[0.95rem] mt-6 max-w-2xl">
-                [Add her own story here: why she started Liquor Spice, what she loves about wine, and what customers can expect when they visit.]
+                [Placeholder.]
               </p>
               <div className="border-t border-gray-200 mt-10 pt-6 grid grid-cols-3 max-sm:grid-cols-1 gap-6">
                 <div>
@@ -169,16 +169,22 @@ export default function page() {
         {/* Image strip */}
         <div className="max-w-7xl mx-auto grid grid-cols-5 max-sm:grid-cols-2 gap-5 mt-14">
           {instaImages.map((img, i) => (
-            <div key={i} className="relative bg-white p-2 rounded-2xl aspect-square overflow-hidden rotate-3">
-              <div className="relative w-full h-full rounded-xl overflow-hidden">
-                <Image src={img} alt={`instagram ${i + 1}`} fill className="object-cover" />
+            <div
+              key={i}
+              className="relative bg-white p-2 rounded-2xl aspect-square overflow-hidden transition-all duration-300 ease-out rotate-3 hover:rotate-0 hover:-translate-y-2 hover:scale-[1.04] hover:shadow-xl group"
+              style={{ transitionDelay: `${i * 20}ms` }}
+            >
+              <div className="relative w-full h-full rounded-xl overflow-hidden transition-transform duration-500 ease-out group-hover:scale-110">
+                <Image
+                  src={img}
+                  alt={`instagram ${i + 1}`}
+                  fill
+                  className="object-cover transition-transform duration-500 ease-out group-hover:rotate-2"
+                />
               </div>
             </div>
           ))}
         </div>
-        <p className="text-white/50 font-dmsans text-[0.8rem] text-center mt-6">
-          Sample photos. Her real Instagram posts will replace these.
-        </p>
       </div>
       <div className="font-serif px-4 my-16 max-sm:my-10">
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#0d0d0d] via-[#2a0a12] to-[#4a0f1e] rounded-3xl overflow-hidden">
