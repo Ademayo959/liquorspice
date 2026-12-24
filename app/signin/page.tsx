@@ -1,9 +1,50 @@
+"use client"
+import { useState } from "react"
 import Image from "next/image"
 import bg from "@/assets/signin.jpeg"
 import logo from "@/assets/logo.png"
 import Link from "next/link"
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 export default function page() {
+  const router = useRouter()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  //loading state
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+
+  async function handleSignin() {
+    setIsLoading(true);
+    try {
+      const response = await fetch("/api/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        toast.error(result.error ?? "Sign in failed");
+        return;
+      }
+
+      toast.success("Signed in");
+
+      if (result.role === "admin") {
+        router.push("/admin");
+      } else {
+        router.push("/shop");
+      }
+    } catch (err) {
+      console.log(err);
+      toast.error("Something went wrong");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return (
     <div className="grid grid-cols-2 h-screen w-full overflow-y-hidden">
       <div className="relative h-full w-full overflow-hidden">
@@ -27,18 +68,28 @@ export default function page() {
           <div className="grid gap-5 mt-8">
             <div>
               <p className="font-semibold text-[0.9rem] text-black mb-2">Email address</p>
-              <input type="email" placeholder="you@example.com" className="border border-gray-200 rounded-lg h-12 w-full px-4 text-[0.95rem] outline-0 placeholder:text-gray-400"/>
+              <input
+                value={email}
+                onChange={(e) => { setEmail(e.target.value) }}
+                type="email"
+                placeholder="you@example.com"
+                className="border border-gray-200 rounded-lg h-12 w-full px-4 text-[0.95rem] outline-0 placeholder:text-gray-400" />
             </div>
             <div>
               <div className="flex items-center justify-between mb-2">
                 <p className="font-semibold text-[0.9rem] text-black">Password</p>
                 <p className="text-[0.85rem] text-gray-600 underline cursor-pointer">Forgot password?</p>
               </div>
-              <input type="password" placeholder="Your password" className="border border-gray-200 rounded-lg h-12 w-full px-4 text-[0.95rem] outline-0 placeholder:text-gray-400"/>
+              <input
+                value={password}
+                onChange={(e) => { setPassword(e.target.value) }}
+                type="password"
+                placeholder="Your password"
+                className="border border-gray-200 rounded-lg h-12 w-full px-4 text-[0.95rem] outline-0 placeholder:text-gray-400" />
             </div>
-            <div className="bg-black text-white h-12 rounded-lg flex items-center justify-center cursor-pointer hover:opacity-85 transition-opacity mt-1">
-              <p className="font-bold text-[0.95rem]">Sign in</p>
-            </div>
+            <button disabled={isLoading} onClick={handleSignin} className="bg-black text-white h-12 rounded-lg flex items-center justify-center cursor-pointer hover:opacity-85 transition-opacity mt-2">
+              <p className="font-bold text-[0.95rem]">{isLoading ? "Loading..." : "Sign In"}</p>
+            </button>
             <div className="flex items-center gap-4 my-1">
               <div className="h-[1px] bg-gray-200 flex-1"></div>
               <p className="text-gray-400 text-[0.85rem]">or</p>

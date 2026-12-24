@@ -5,6 +5,7 @@ import { Cormorant_Garamond } from "next/font/google";
 import { DM_Sans } from "next/font/google";
 import { Instrument_Serif } from "next/font/google";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -58,11 +59,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${plusJakartaSans.variable} ${cormorantGaramond.variable} ${instrumentSerif.variable} ${dmsans.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${plusJakartaSans.variable} ${cormorantGaramond.variable} ${instrumentSerif.variable} ${dmsans.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <Toaster position="top-right" />
+        {children}
+      </body>
     </html>
   );
 }
